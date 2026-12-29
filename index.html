@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luxorim FV — Portal de Licencias y Soporte | Veltrik Energía</title>
+  <style>
+    :root {
+      --carbon: #0E131A;
+      --slate: #161E29;
+      --navy: #0F2A4A;
+      --steel: #1E6091;
+      --steel-dark: #164970;
+      --amber: #F5A623;
+      --amber-dark: #D48806;
+      --green: #1A7F37;
+      --bg: #F2F4F7;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --line: #CFD6DE;
+      --line-strong: #9AA6B2;
+      --txt: #141B24;
+      --muted: #4E5D6C;
+      --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra superior de ecosistema (estilo Autodesk / SolidWorks) */
+    .topbar {
+      background: var(--carbon);
+      color: #9FB0C3;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .04em;
+      border-bottom: 1px solid #242E3D;
+      padding: 6px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2EA043;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .dot.standby { background: var(--amber); }
+
+    /* Navegación principal fija */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, .04);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--txt);
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      line-height: 1.1;
+      color: var(--navy);
+    }
+    .brand-sub {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    nav a {
+      color: var(--txt);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-bottom: 2px solid transparent;
+      transition: color .15s, border-color .15s;
+    }
+    nav a:hover {
+      color: var(--steel);
+      border-bottom-color: var(--steel);
+    }
+    .nav-cta {
+      margin-left: 8px;
+      background: var(--navy);
+      color: #FFFFFF !important;
+      padding: 7px 14px;
+      border-radius: 2px;
+      border-bottom: none !important;
+      font-size: 12.5px;
+    }
+    .nav-cta:hover { background: var(--steel); }
+
+    /* Hero técnico con cuadrícula de plano */
+    .hero {
+      background-color: var(--slate);
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(rgba(30,96,145,.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,96,145,.16) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--amber);
+      padding: 52px 24px 50px;
+    }
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr .95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid rgba(245,166,35,.45);
+      background: rgba(245,166,35,.08);
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.12;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      max-width: 590px;
+      color: #CBD5E1;
+      font-size: 15.5px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Botones industriales */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 2px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .btn-amber { background: var(--amber); color: var(--carbon); border-color: var(--amber); }
+    .btn-amber:hover { background: #FFB840; border-color: #FFB840; }
+    .btn-ghost { background: transparent; color: #FFFFFF; border-color: #536479; }
+    .btn-ghost:hover { border-color: #FFFFFF; background: rgba(255,255,255,.06); }
+    .btn-navy { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .btn-navy:hover { background: var(--steel); border-color: var(--steel); }
+    .btn-steel { background: var(--steel); color: #FFFFFF; border-color: var(--steel); }
+    .btn-steel:hover { background: var(--steel-dark); border-color: var(--steel-dark); }
+    .btn-outline { background: var(--surface); color: var(--navy); border-color: var(--line-strong); }
+    .btn-outline:hover { background: var(--surface-alt); border-color: var(--navy); }
+    .btn-green { background: var(--green); color: #FFFFFF; border-color: var(--green); }
+    .btn-green:hover { background: #15672D; border-color: #15672D; }
+    .btn-full { width: 100%; }
+
+    /* Consola derecha estilo Gestor de Licencias */
+    .hud-card {
+      background: #0D141E;
+      border: 1px solid #2E3B4E;
+      border-top: 3px solid var(--steel);
+      border-radius: 2px;
+      padding: 18px 20px;
+      font-size: 13px;
+    }
+    .hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #253142;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #9FB0C3;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #222E3E;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .hud-row:last-of-type { border-bottom: none; }
+    .hud-k { color: #8396AB; }
+    .hud-v { color: #F1F5F9; font-weight: 600; text-align: right; word-break: break-all; }
+    .hud-v.amber { color: var(--amber); }
+    .hud-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #253142;
+    }
+    .hud-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #B8C7D9;
+      border: 1px solid #304054;
+      background: #141E2B;
+      padding: 3px 7px;
+      border-radius: 2px;
+    }
+
+    /* Aviso de conexión automática desde Luxorim FV */
+    .ctx-banner {
+      display: none;
+      max-width: 1200px;
+      margin: 22px auto 0;
+      background: rgba(26, 127, 55, .14);
+      border: 1px solid #2EA043;
+      border-left: 4px solid #2EA043;
+      color: #E6F7EB;
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      border-radius: 2px;
+    }
+
+    /* Franja de especificaciones técnicas */
+    .spec-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .spec-item {
+      padding: 16px 20px;
+      border-right: 1px solid var(--line);
+    }
+    .spec-item:last-child { border-right: none; }
+    .spec-val {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -.01em;
+    }
+    .spec-lbl {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Contenedor y encabezados numerados */
+    main { max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; }
+    .sec { padding-top: 52px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--steel);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.015em;
+      color: var(--navy);
+    }
+    .sec-sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 680px;
+    }
+
+    /* Tarjetas de licencia */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--line-strong);
+      border-radius: 2px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .15s;
+    }
+    .plan-card:hover { border-color: var(--steel); }
+    .plan-card.featured {
+      border-color: var(--steel);
+      border-top: 3px solid var(--amber);
+      background: #FFFFFF;
+    }
+    .plan-card.selected {
+      outline: 2px solid var(--steel);
+      outline-offset: -2px;
+    }
+    .plan-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 2px;
+      background: #E9EFF5;
+      color: var(--navy);
+    }
+    .badge.amber { background: #FFF4DF; color: #9A5B00; border: 1px solid #F5A623; }
+    .plan-code { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .plan-card h3 { margin: 0 0 6px; font-size: 18px; color: var(--navy); }
+    .plan-desc { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+    .plan-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 14px 0 0;
+      border-top: 1px solid #E5EAF0;
+      flex: 1;
+      font-size: 13.5px;
+    }
+    .plan-list li {
+      position: relative;
+      padding: 4px 0 4px 18px;
+      color: var(--txt);
+    }
+    .plan-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 2px;
+      color: var(--steel);
+      font-weight: bold;
+    }
+    .plan-card.featured .plan-list li::before { color: var(--amber-dark); }
+
+    /* Matriz comparativa compacta */
+    .table-wrap {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #E5EAF0;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--line);
+    }
+    tr:last-child td { border-bottom: none; }
+    td.c, th.c { text-align: center; }
+    .chk-yes { color: var(--green); font-weight: 700; font-family: var(--mono); }
+    .chk-mid { color: var(--muted); font-size: 12px; }
+
+    /* Zona de trámite en 2 columnas */
+    .tramite-grid {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 22px;
+    }
+    .panel-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 10px;
+      margin: 0 0 14px;
+      border-bottom: 1px solid #E5EAF0;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #EEF2F6;
+    }
+    .step:last-child { border-bottom: none; }
+    .step-n {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #EBF1F6;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+    }
+    .step strong { display: block; font-size: 13.5px; color: var(--navy); }
+    .step span { font-size: 12.5px; color: var(--muted); }
+
+    /* Formulario */
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .field { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: #FFFFFF;
+      color: var(--txt);
+      font: inherit;
+      font-size: 13.5px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--steel);
+      box-shadow: 0 0 0 2px rgba(30, 96, 145, .16);
+    }
+    .id-group { display: flex; gap: 6px; }
+    .id-group input {
+      font-family: var(--mono);
+      letter-spacing: .04em;
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--navy);
+    }
+    textarea { min-height: 86px; resize: vertical; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      margin-top: 6px;
+      border-top: 1px solid #E5EAF0;
+    }
+    .status-bar {
+      display: none;
+      margin-top: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--steel);
+      background: #EFF5FA;
+      color: var(--navy);
+    }
+    .status-bar.show { display: block; }
+    .status-bar.ok { border-left-color: var(--green); background: #EDF7F0; color: #14532D; }
+    .status-bar.warn { border-left-color: var(--amber-dark); background: #FFF8EB; color: #7A4B00; }
+
+    /* Canales de soporte */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 18px;
+    }
+    .support-icon {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--steel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      margin-bottom: 12px;
+    }
+    .support-card h3 {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .support-card p, .support-card a {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .support-card a:hover { color: var(--steel); text-decoration: underline; }
+
+    /* Base de conocimiento (FAQ) */
+    .faq-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+    }
+    details {
+      border-bottom: 1px solid #E5EAF0;
+      padding: 0 20px;
+    }
+    details:last-child { border-bottom: none; }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--steel);
+      flex-shrink: 0;
+    }
+    details[open] summary::after { content: "−"; color: var(--amber-dark); }
+    details p {
+      margin: 0 0 16px;
+      padding-left: 12px;
+      border-left: 2px solid var(--amber);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #EDF1F5;
+      color: var(--navy);
+      border: 1px solid #D8E0E8;
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+
+    /* Footer corporativo */
+    footer {
+      background: var(--carbon);
+      color: #9FB0C3;
+      border-top: 3px solid var(--navy);
+      margin-top: 24px;
+      font-size: 12.5px;
+    }
+    .ftr-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 24px 20px;
+      display: grid;
+      grid-template-columns: 1.4fr .8fr 1fr;
+      gap: 28px;
+    }
+    .ftr-h {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin: 0 0 10px;
+    }
+    .ftr-links { list-style: none; padding: 0; margin: 0; }
+    .ftr-links li { margin-bottom: 6px; }
+    .ftr-links a { color: #9FB0C3; text-decoration: none; }
+    .ftr-links a:hover { color: var(--amber); }
+    .ftr-bottom {
+      border-top: 1px solid #222B38;
+      padding: 14px 24px;
+    }
+    .ftr-bottom-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #7D90A5;
+    }
+
+    /* Responsivo */
+    @media (max-width: 960px) {
+      .hero-grid, .tramite-grid { grid-template-columns: 1fr; }
+      .plans-grid { grid-template-columns: 1fr; }
+      .support-grid { grid-template-columns: repeat(2, 1fr); }
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .spec-item:nth-child(2) { border-right: none; }
+      .spec-item:nth-child(1), .spec-item:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .ftr-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .form-row, .support-grid, .spec-grid { grid-template-columns: 1fr; }
+      .spec-item { border-right: none; border-bottom: 1px solid var(--line); }
+      .spec-item:last-child { border-bottom: none; }
+      .nav-cta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-left">
+      <span id="tb-marca">VELTRIK ENERGÍA · DIVISIÓN DE SOFTWARE FV</span>
+      <span>VERSIÓN 1.0</span>
+    </div>
+    <div class="topbar-right">
+      <span><i id="hud-top-dot" class="dot standby"></i><span id="hud-top-txt">Portal de Activación Ed25519</span></span>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio">
+        <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="2" fill="#0F2A4A" />
+          <polygon points="20,6 32,13 32,27 20,34 8,27 8,13" fill="none" stroke="#F5A623" stroke-width="2" />
+          <path d="M13 14 L20 27 L27 14" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" />
+        </svg>
+        <span>
+          <span class="brand-title" id="hdr-prod">Luxorim FV</span>
+          <small class="brand-sub" id="hdr-marca">Veltrik Energía</small>
+        </span>
+      </a>
+      <nav>
+        <a href="#licencias">Licencias</a>
+        <a href="#tramite">Activación</a>
+        <a href="#soporte">Soporte</a>
+        <a href="#faq">Ayuda</a>
+        <a href="#tramite" class="nav-cta">Solicitar clave</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Ingeniería Fotovoltaica · Portal Oficial</span>
+        <h1>Centro de Licencias y Soporte Técnico</h1>
+        <p>Administra la activación por equipo de <strong>Luxorim FV</strong>, solicita planes comerciales o educativos y contacta directamente al área de soporte de ingeniería.</p>
+        <div class="hero-actions">
+          <a class="btn btn-amber" href="#tramite">Tramitar o renovar licencia</a>
+          <a class="btn btn-ghost" href="#soporte">Contactar soporte técnico</a>
+        </div>
+      </div>
+
+      <aside class="hud-card" aria-label="Estado de conexión del equipo">
+        <div class="hud-header">
+          <span>Console · License Manager</span>
+          <span><i id="hud-status-dot" class="dot standby"></i><span id="hud-status">En espera</span></span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-k">APLICACIÓN</span>
+          <span class="hud-v" id="hud-app">Luxorim FV</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-k">VERSIÓN</span>
+          <span class="hud-v" id="hud-ver">1.0.0</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-k">ID DE EQUIPO</span>
+          <span class="hud-v amber" id="hud-id">LXM-XXXX-XXXX-XXXX</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-k">VALIDACIÓN</span>
+          <span class="hud-v">Firma asimétrica Ed25519</span>
+        </div>
+        <div class="hud-tags">
+          <span class="hud-tag">On-Grid</span>
+          <span class="hud-tag">Off-Grid</span>
+          <span class="hud-tag">Híbrido</span>
+          <span class="hud-tag">NOM-001</span>
+          <span class="hud-tag">NEC / IEC</span>
+        </div>
+      </aside>
+    </div>
+    <div id="ctx" class="ctx-banner"></div>
+  </section>
+
+  <div class="spec-strip">
+    <div class="spec-grid">
+      <div class="spec-item">
+        <div class="spec-val">21,500+</div>
+        <div class="spec-lbl">Módulos en catálogo SQLite</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-val">3,200+</div>
+        <div class="spec-lbl">Inversores CEC / Sandia</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-val">4 Códigos</div>
+        <div class="spec-lbl">NOM · NEC · IEC · NTC</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-val">Multi-Año</div>
+        <div class="spec-lbl">NASA POWER y PVGIS v5.3</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="licencias" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-code">01 / Licenciamiento</span>
+          <h2>Modalidades de Licencia</h2>
+          <p class="sec-sub">Selecciona el plan adecuado para generar tu solicitud. Cada clave se emite firmada específicamente para el identificador de hardware de tu equipo.</p>
+        </div>
+      </div>
+
+      <div class="plans-grid">
+        <article class="plan-card" data-plan="Evaluación">
+          <div class="plan-meta">
+            <span class="badge">Prueba</span>
+            <span class="plan-code">COD: EVAL-30</span>
+          </div>
+          <h3>Evaluación (30 días)</h3>
+          <p class="plan-desc">Ideal para validar el flujo de cálculo, diagramas y generación de reportes antes de adquirir un plan.</p>
+          <ul class="plan-list">
+            <li>Simulación solar horaria y multi-año</li>
+            <li>Arquitecturas On-Grid, Off-Grid e Híbrido</li>
+            <li>Cálculo eléctrico multi-norma</li>
+            <li>Extensión sujeta a solicitud</li>
+          </ul>
+          <button class="btn btn-outline btn-full" type="button" onclick="elegirPlan('Evaluación')">Solicitar extensión</button>
+        </article>
+
+        <article class="plan-card featured" data-plan="Profesional">
+          <div class="plan-meta">
+            <span class="badge amber">Recomendado</span>
+            <span class="plan-code">COD: LXRM-PRO</span>
+          </div>
+          <h3>Profesional (Anual)</h3>
+          <p class="plan-desc">Diseñada para ingenieros independientes, proyectistas e instaladores fotovoltaicos.</p>
+          <ul class="plan-list">
+            <li>1 estación vinculada por ID de equipo</li>
+            <li>Activación criptográfica offline Ed25519</li>
+            <li>Reportes PDF y diagramas PNG sin límites</li>
+            <li>Soporte técnico y actualizaciones menores</li>
+          </ul>
+          <button class="btn btn-amber btn-full" type="button" onclick="elegirPlan('Profesional')">Tramitar Profesional</button>
+        </article>
+
+        <article class="plan-card" data-plan="Empresarial / Educativa">
+          <div class="plan-meta">
+            <span class="badge">Equipos / Escuelas</span>
+            <span class="plan-code">COD: EMP / EDU</span>
+          </div>
+          <h3>Empresarial / Educativa</h3>
+          <p class="plan-desc">Para despachos de ingeniería, integradores EPC, universidades y laboratorios.</p>
+          <ul class="plan-list">
+            <li>Múltiples estaciones de trabajo</li>
+            <li>Atención prioritaria e implementación</li>
+            <li>Modalidad por volumen o convenio académico</li>
+            <li>Cotización personalizada</li>
+          </ul>
+          <button class="btn btn-navy btn-full" type="button" onclick="elegirPlan('Empresarial / Educativa')">Solicitar cotización</button>
+        </article>
+      </div>
+
+      <div class="table-wrap" aria-label="Comparativa de características">
+        <table>
+          <thead>
+            <tr>
+              <th>Característica técnica</th>
+              <th class="c">Evaluación</th>
+              <th class="c">Profesional</th>
+              <th class="c">Empresarial / Educativa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Simulación multi-año (NASA POWER / PVGIS)</td><td class="c chk-yes">✓</td><td class="c chk-yes">✓</td><td class="c chk-yes">✓</td></tr>
+            <tr><td>Normativas NOM-001, NEC, IEC y NTC</td><td class="c chk-yes">✓</td><td class="c chk-yes">✓</td><td class="c chk-yes">✓</td></tr>
+            <tr><td>Diagrama esquemático interactivo y PNG</td><td class="c chk-yes">✓</td><td class="c chk-yes">✓</td><td class="c chk-yes">✓</td></tr>
+            <tr><td>Proyectos guardados en formato <code>.lxrm</code></td><td class="c chk-yes">✓</td><td class="c chk-yes">✓</td><td class="c chk-yes">✓</td></tr>
+            <tr><td>Vigencia de clave firmada Ed25519</td><td class="c chk-mid">30 días</td><td class="c chk-mid">Anual / a definir</td><td class="c chk-mid">Por convenio</td></tr>
+            <tr><td>Cantidad de equipos autorizados</td><td class="c chk-mid">1 equipo</td><td class="c chk-mid">1 equipo</td><td class="c chk-mid">Múltiples</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tramite" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-code">02 / Trámite y Activación</span>
+          <h2>Solicitar o Renovar Licencia</h2>
+          <p class="sec-sub">Si abriste este portal desde <strong>Luxorim FV</strong>, tu ID de equipo y datos básicos ya aparecen rellenados automáticamente.</p>
+        </div>
+      </div>
+
+      <div class="tramite-grid">
+        <aside class="panel">
+          <h3 class="panel-title">Procedimiento de Activación</h3>
+          <div class="step">
+            <div class="step-n">01</div>
+            <div><strong>Obtén tu ID de equipo</strong><span>Abre <em>Licencia → Gestionar / Activar licencia…</em> dentro de Luxorim FV.</span></div>
+          </div>
+          <div class="step">
+            <div class="step-n">02</div>
+            <div><strong>Envía la solicitud</strong><span>Completa el formulario y mándalo por WhatsApp o correo oficial.</span></div>
+          </div>
+          <div class="step">
+            <div class="step-n">03</div>
+            <div><strong>Recibe tu clave Ed25519</strong><span>Te enviamos una clave única vinculada exclusivamente a tu hardware.</span></div>
+          </div>
+          <div class="step">
+            <div class="step-n">04</div>
+            <div><strong>Activa en la aplicación</strong><span>Usa el botón <em>Pegar</em> en la ventana de Licencia y pulsa <em>Activar clave</em>.</span></div>
+          </div>
+        </aside>
+
+        <form id="frm-lic" class="panel">
+          <h3 class="panel-title">Formulario de Solicitud</h3>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-nombre">Nombre completo</label>
+              <input id="f-nombre" required placeholder="Ej. Ing. Carlos Mendoza" />
+            </div>
+            <div class="field">
+              <label for="f-email">Correo electrónico</label>
+              <input id="f-email" type="email" required placeholder="correo@empresa.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-empresa">Empresa o institución</label>
+              <input id="f-empresa" placeholder="Opcional" />
+            </div>
+            <div class="field">
+              <label for="f-plan">Tipo de trámite</label>
+              <select id="f-plan">
+                <option value="Profesional">Profesional</option>
+                <option value="Empresarial / Educativa">Empresarial / Educativa</option>
+                <option value="Evaluación">Extensión de evaluación</option>
+                <option value="Soporte técnico">Solo soporte / ayuda</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-id">ID de equipo (Luxorim FV)</label>
+              <div class="id-group">
+                <input id="f-id" placeholder="LXM-XXXX-XXXX-XXXX" />
+                <button class="btn btn-outline" type="button" onclick="copiarId()" title="Copiar ID">Copiar</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-pais">País</label>
+              <input id="f-pais" value="México" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Comentarios o descripción técnica</label>
+            <textarea id="f-msg" placeholder="Indica cuántas licencias requieres, vigencia deseada o describe el soporte que necesitas..."></textarea>
+          </div>
+          <div class="actions">
+            <button class="btn btn-green" type="button" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+            <button class="btn btn-amber" type="button" onclick="enviarCorreo()">Enviar por Correo</button>
+            <button class="btn btn-outline" type="button" onclick="copiarSolicitud()">Copiar resumen</button>
+          </div>
+          <div id="estado-form" class="status-bar" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="soporte" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-code">03 / Soporte Técnico</span>
+          <h2>Canales Oficiales de Atención</h2>
+          <p class="sec-sub">Contacto directo para licencias, activación offline, reportes de incidencias y asesoría sobre el software.</p>
+        </div>
+      </div>
+
+      <div class="support-grid">
+        <div class="support-card">
+          <div class="support-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
+          </div>
+          <h3>Soporte Técnico</h3>
+          <a id="c-soporte" href="#soporte"></a>
+        </div>
+        <div class="support-card">
+          <div class="support-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.4 9.5-8 10-4.6-.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Licencias y Ventas</h3>
+          <a id="c-ventas" href="#soporte"></a>
+        </div>
+        <div class="support-card">
+          <div class="support-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.09 5.18 2 2 0 0 1 5.11 3h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L9.09 10.91a16 16 0 0 0 4 4l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <h3>WhatsApp / Teléfono</h3>
+          <a id="c-tel" href="#soporte"></a>
+        </div>
+        <div class="support-card">
+          <div class="support-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Ubicación y Horario</h3>
+          <p id="c-ubi"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-code">04 / Base de Conocimiento</span>
+          <h2>Preguntas Frecuentes</h2>
+        </div>
+      </div>
+
+      <div class="faq-box">
+        <details>
+          <summary>¿Dónde encuentro mi ID de equipo?</summary>
+          <p>Abre Luxorim FV y entra al menú superior <strong>Licencia → Gestionar / Activar licencia…</strong> (o <strong>Copiar ID de equipo</strong>). El identificador tiene el formato <code>LXM-XXXX-XXXX-XXXX</code>.</p>
+        </details>
+        <details>
+          <summary>¿Cómo activo la clave firmada Ed25519 que recibí?</summary>
+          <p>En <strong>Licencia → Gestionar / Activar licencia…</strong> completa tu titular y correo, pulsa <strong>Pegar</strong> para insertar la clave (<code>LXRM-PRO-AAAAMMDD-&lt;firma&gt;</code>) y confirma con <strong>Activar clave</strong>. La aplicación ignora espacios o saltos de línea al verificarla.</p>
+        </details>
+        <details>
+          <summary>¿Mis proyectos .lxrm o catálogo se borran al renovar?</summary>
+          <p>No. Tus archivos <code>.lxrm</code>, preferencias y equipos personalizados se almacenan localmente en tu equipo y se conservan al actualizar o renovar la licencia.</p>
+        </details>
+        <details>
+          <summary>La descarga climática NASA POWER tarda o marca error, ¿qué hago?</summary>
+          <p>Verifica tu conexión a internet o prueba primero con un rango corto (por ejemplo <code>2020-2024</code>). Si el servidor remoto no responde, Luxorim FV aplica automáticamente el respaldo local Ineichen.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ftr-wrap">
+      <div>
+        <div class="ftr-h" id="ftr-brand">Luxorim FV · Veltrik Energía</div>
+        <p style="margin:0;max-width:360px;">Entorno de diseño y simulación fotovoltaica multi-año con soporte normativo mexicano e internacional, esquemas eléctricos y licenciamiento Ed25519.</p>
+      </div>
+      <div>
+        <div class="ftr-h">Navegación</div>
+        <ul class="ftr-links">
+          <li><a href="#licencias">Modalidades de licencia</a></li>
+          <li><a href="#tramite">Tramitar o renovar</a></li>
+          <li><a href="#soporte">Soporte técnico</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ftr-h">Contacto</div>
+        <ul class="ftr-links">
+          <li id="ftr-correo"></li>
+          <li id="ftr-tel"></li>
+          <li id="ftr-ubi"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <div class="ftr-bottom-inner">
+        <span id="ftr-copy">© 2026 Zinedine Wiyuris / Veltrik Energía. Todos los derechos reservados.</span>
+        <span>Portal oficial de licencias y soporte técnico.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // EDITA AQUÍ LOS DATOS OFICIALES DE TU EMPRESA
+    const CONFIG_EMPRESA = {
+      producto: "Luxorim FV",
+      marca: "Veltrik Energía",
+      autor: "Jesus Acevedo Hernandez",
+      correoSoporte: "veltrikenergia@gmail.com",
+      correoVentas: "veltrikenergia@gmail.com",
+      whatsapp: "529518355477", // Si no abre el chat directo, prueba "5219518355477"
+      telefonoVisible: "+52 951 835 54 77",
+      ubicacion: "Oaxaca, México",
+      horario: "Lun a Vie · 9:00 a 18:00 (CST)"
+    };
+
+    // Identidad y contactos
+    document.getElementById("tb-marca").textContent = CONFIG_EMPRESA.marca.toUpperCase() + " · DIVISIÓN DE SOFTWARE FV";
+    document.getElementById("hdr-prod").textContent = CONFIG_EMPRESA.producto;
+    document.getElementById("hdr-marca").textContent = CONFIG_EMPRESA.marca;
+    document.getElementById("ftr-brand").textContent = CONFIG_EMPRESA.producto + " · " + CONFIG_EMPRESA.marca;
+
+    const elSop = document.getElementById("c-soporte");
+    elSop.textContent = CONFIG_EMPRESA.correoSoporte;
+    elSop.href = "mailto:" + CONFIG_EMPRESA.correoSoporte;
+
+    const elVen = document.getElementById("c-ventas");
+    elVen.textContent = CONFIG_EMPRESA.correoVentas;
+    elVen.href = "mailto:" + CONFIG_EMPRESA.correoVentas;
+
+    const elTel = document.getElementById("c-tel");
+    elTel.textContent = CONFIG_EMPRESA.telefonoVisible;
+    elTel.href = "tel:" + CONFIG_EMPRESA.telefonoVisible.replace(/[^\d+]/g, "");
+
+    const ubiTxt = CONFIG_EMPRESA.ubicacion + " · " + CONFIG_EMPRESA.horario;
+    document.getElementById("c-ubi").textContent = ubiTxt;
+    document.getElementById("ftr-correo").textContent = CONFIG_EMPRESA.correoVentas;
+    document.getElementById("ftr-tel").textContent = CONFIG_EMPRESA.telefonoVisible;
+    document.getElementById("ftr-ubi").textContent = CONFIG_EMPRESA.ubicacion;
+    document.getElementById("ftr-copy").textContent =
+      "© 2026 " + CONFIG_EMPRESA.autor + " / " + CONFIG_EMPRESA.marca + ". Todos los derechos reservados.";
+
+    // Sincronización con parámetros enviados por Luxorim FV (sin innerHTML)
+    const params = new URLSearchParams(window.location.search);
+    const idApp = (params.get("id") || "").trim();
+    const verApp = (params.get("ver") || "1.0.0").trim();
+    const nomApp = (params.get("app") || CONFIG_EMPRESA.producto).trim();
+
+    document.getElementById("hud-app").textContent = nomApp;
+    document.getElementById("hud-ver").textContent = verApp;
+
+    const hudId = document.getElementById("hud-id");
+    const hudStatus = document.getElementById("hud-status");
+    const hudDot = document.getElementById("hud-status-dot");
+    const hudTopDot = document.getElementById("hud-top-dot");
+    const hudTopTxt = document.getElementById("hud-top-txt");
+    const fId = document.getElementById("f-id");
+
+    if (idApp) {
+      fId.value = idApp;
+      hudId.textContent = idApp;
+      hudStatus.textContent = "Conectado";
+      hudDot.classList.remove("standby");
+      hudTopDot.classList.remove("standby");
+      hudTopTxt.textContent = "Sesión vinculada: " + idApp;
+
+      const ctx = document.getElementById("ctx");
+      ctx.style.display = "block";
+      ctx.textContent = "CONECTADO DESDE " + nomApp.toUpperCase() + " v" + verApp + "  |  ID DE EQUIPO DETECTADO: " + idApp;
+    }
+
+    if (params.get("nombre")) document.getElementById("f-nombre").value = params.get("nombre");
+    if (params.get("email")) document.getElementById("f-email").value = params.get("email");
+    if (params.get("empresa")) document.getElementById("f-empresa").value = params.get("empresa");
+
+    fId.addEventListener("input", function () {
+      const val = fId.value.trim().toUpperCase();
+      hudId.textContent = val || "LXM-XXXX-XXXX-XXXX";
+    });
+
+    function mostrarEstado(texto, tipo) {
+      const st = document.getElementById("estado-form");
+      st.textContent = texto;
+      st.className = "status-bar show " + (tipo || "");
+    }
+
+    function elegirPlan(plan) {
+      document.getElementById("f-plan").value = plan;
+      document.querySelectorAll(".plan-card").forEach(function (card) {
+        card.classList.toggle("selected", card.getAttribute("data-plan") === plan);
+      });
+      document.getElementById("tramite").scrollIntoView({ behavior: "smooth" });
+      const target = document.getElementById("f-nombre").value ? "f-msg" : "f-nombre";
+      setTimeout(function () { document.getElementById(target).focus({ preventScroll: true }); }, 400);
+    }
+
+    function armarResumen() {
+      return [
+        "Solicitud — " + CONFIG_EMPRESA.producto + " (" + CONFIG_EMPRESA.marca + ")",
+        "Nombre: " + (document.getElementById("f-nombre").value.trim() || "-"),
+        "Correo: " + (document.getElementById("f-email").value.trim() || "-"),
+        "Empresa: " + (document.getElementById("f-empresa").value.trim() || "-"),
+        "País: " + (document.getElementById("f-pais").value.trim() || "-"),
+        "Plan / Motivo: " + document.getElementById("f-plan").value,
+        "ID de equipo: " + (fId.value.trim().toUpperCase() || "-"),
+        "Comentarios: " + (document.getElementById("f-msg").value.trim() || "-")
+      ].join("\n");
+    }
+
+    function copiarTextoSeguro(texto, msgOk) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto)
+          .then(function () { mostrarEstado(msgOk, "ok"); })
+          .catch(function () { respaldoCopia(texto, msgOk); });
+      } else {
+        respaldoCopia(texto, msgOk);
+      }
+    }
+
+    function respaldoCopia(texto, msgOk) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = texto;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        mostrarEstado(ok ? msgOk : "No se pudo copiar automáticamente; selecciona el texto manualmente.", ok ? "ok" : "warn");
+      } catch (_err) {
+        mostrarEstado("No se pudo copiar automáticamente; selecciona el texto manualmente.", "warn");
+      }
+    }
+
+    function copiarId() {
+      const id = fId.value.trim().toUpperCase();
+      if (!id) {
+        mostrarEstado("Aún no hay un ID de equipo escrito para copiar.", "warn");
+        return;
+      }
+      copiarTextoSeguro(id, "ID de equipo copiado: " + id);
+    }
+
+    function copiarSolicitud() {
+      copiarTextoSeguro(armarResumen(), "Resumen de solicitud copiado al portapapeles.");
+    }
+
+    function enviarWhatsApp() {
+      const falta = !document.getElementById("f-nombre").value.trim() || !document.getElementById("f-email").value.trim();
+      const txt = encodeURIComponent(armarResumen());
+      window.open("https://wa.me/" + CONFIG_EMPRESA.whatsapp + "?text=" + txt, "_blank", "noopener,noreferrer");
+      mostrarEstado(
+        falta ? "WhatsApp abierto. Recuerda completar nombre y correo antes de enviarlo." : "Abriendo chat de WhatsApp con tu solicitud prellenada.",
+        falta ? "warn" : "ok"
+      );
+    }
+
+    function enviarCorreo() {
+      const falta = !document.getElementById("f-nombre").value.trim() || !document.getElementById("f-email").value.trim();
+      const plan = document.getElementById("f-plan").value;
+      const destino = plan === "Soporte técnico" ? CONFIG_EMPRESA.correoSoporte : CONFIG_EMPRESA.correoVentas;
+      const subj = encodeURIComponent("Solicitud " + plan + " - " + CONFIG_EMPRESA.producto);
+      const body = encodeURIComponent(armarResumen());
+      window.location.href = "mailto:" + destino + "?subject=" + subj + "&body=" + body;
+      mostrarEstado(
+        falta ? "Abriendo cliente de correo hacia " + destino + ". Completa nombre y correo antes de enviar." : "Abriendo cliente de correo hacia " + destino + ".",
+        falta ? "warn" : "ok"
+      );
+    }
+  </script>
+</body>
+</html>
